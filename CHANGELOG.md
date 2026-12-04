@@ -2,12 +2,26 @@
 
 This file lists every version with its upgrade steps, commands, and operator-facing changes. The web app and the phone app show a shorter changelog for users, in `CHANGELOG.USER.md`.
 
-## 0.115.5 — Remote images wait for a free server slot, and a failed image shows a box · 2026-11-19 (Development)
+## 0.116.0–0.116.1 — Phone and server compatibility · 2026-12-04 (Development)
+
+- Android and iOS report which side needs an update when discovery confirms a version mismatch. The message includes the required version when the server provides it.
+- Companion discovery keeps the existing v4 contract and advertises the server release and compatibility minima. Missing optional features have a reason in the phone app.
+- Existing device approvals and protected local data are preserved. No database migration or new pairing is required for compatible combinations.
+
+## 0.115.10 — Paste images into the message body · 2026-12-04 (Development)
+
+- The web composer saves pasted images with the draft and sends them inline. A recipient can see them with external image loading off.
+- Android and iOS can preserve and send these drafts. Edit the image or its surrounding text in the web app.
+- Upgrade requires no migration. Use the current server to reopen a draft with a pasted image before editing it. The earlier web editor does not preserve the image when it edits the draft.
+
+## 0.115.5–0.115.9 — Remote images wait for a free server slot, and a failed image shows a box · 2026-11-19 to 2026-11-29 (Development)
 
 - **Images in a long message.** The server loads each remote image of a mail for the reader and runs at most 8 loads at once. A request beyond the 8th was refused at once with HTTP 429, so a message with many images showed only some of them. A request now waits up to 5 seconds for a free slot, and then gets 429 as before. A request that the reader cancels while it waits leaves at once. The limits for addresses, size, redirects and fetch time do not change. The web reader and the phone app share this server limit.
 - **Failed image.** An image that still cannot load shows a dashed box with a small icon and the description that the sender gave, in the web app and the phone app. A tiny image keeps its place and shows no box.
 - **Upgrade.** No step and no migration. The phone app needs no new build for the wait; the box comes with the next phone app build.
 - **Rollback.** Start the previous image. Messages then load as before, and a failed image shows its description as text.
+- **Build tooling (0.115.7).** The tests of the Android release build now create their fake key header and fake passwords when they run, so the CI secret scan finds no literal in the source. No user-visible change and no upgrade step.
+- **iPhone app on iOS 27 (0.115.9).** An iPhone app built with the iOS 27 development kit closed at once when it opened, because it did not use the scene lifecycle that iOS 27 requires. The app now uses it. No server step and no migration; the fix comes with the next iPhone app build.
 
 ## 0.115.1–0.115.4 — Standard image labels and a neutral offline archive name · 2026-11-17 to 2026-11-18 (Development)
 

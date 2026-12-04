@@ -15,6 +15,40 @@ The image contains these items:
 
 The image does not contain MariaDB Server, the MariaDB client tools, Alpine Linux, BusyBox, or dynamically linked system libraries.
 
+## Phone and server versions
+
+The phone discovers the server's companion protocol and features before it
+pairs. The protocol is separate from the product release version. A
+compatible device keeps its current approval and the local data it can
+read. New phone apps name the update side when discovery confirms a
+mismatch and show the minimum version when it is known. A missing feature
+stays unavailable and has a reason in the app. Older phones still show
+their original messages.
+
+The following combinations passed pairing and synchronisation with
+read-only approval. The phone builds were debug builds in the Android API
+36 emulator and the iOS 27.2 Simulator. This table covers the named builds.
+
+| Server release | Android app | iOS app |
+| --- | --- | --- |
+| 0.115.5 | 0.116.0 | 0.116.0 |
+| 0.116.0 | 0.115.8 or 0.116.0 | 0.115.9 or 0.116.0 |
+
+Back up persistent files and the database before upgrading. With one of
+the older phone builds in the table, update the server and confirm that
+the existing app still synchronises. Then update the phone without
+uninstalling it or clearing its storage. The in-place app update was
+checked on both platforms with the 0.116.0 server.
+
+If a change fails, use a verified pair and preserve the device approval.
+Check the database and storage recovery instructions for the server
+release before reverting an image. An update message can identify an
+incompatible release. When the phone cannot verify compatibility,
+check the connection and the server release.
+
+A future store listing can say that the app requires a compatible
+self-hosted Awesonix Mail server and link to this compatibility table.
+
 ## Database connection
 
 Run a database server and a dedicated user for Awesonix Mail. The user must be able to create and alter objects in its database. The database itself is optional: the setup wizard creates it when the user may do so. Use MariaDB 11.4 or newer.
