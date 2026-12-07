@@ -2,11 +2,24 @@
 
 This file lists every version with its upgrade steps, commands, and operator-facing changes. The web app and the phone app show a shorter changelog for users, in `CHANGELOG.USER.md`.
 
-## 0.116.0–0.116.1 — Phone and server compatibility · 2026-12-04 (Development)
+## 0.116.3–0.116.4 — Mail first: a faster phone start · 2026-12-06 to 2026-12-07 (Development)
+
+- **Start order (N).** The phone shows mail first. Notification state, push registration and endpoint cleanup start after the inbox (up to 3 seconds later, at most 10), not before it. A tap on a notification is never delayed.
+- **Cheaper storage opens (V).** Each native storage boundary keeps an in-memory verification record, and a plain notification read no longer re-arms polling. This needs no migration. A key removed outside the app fails the open one step later, with the same result.
+- **Gate, preview and key reuse.** Background work waits behind one gate for each paired scope. The preview stays until the full list replaces it, and one protected key lookup serves a foreground period. Contacts, Calendar and Tasks can be up to 3 seconds staler after a start.
+- **Notifications over local plain http (F-2, F-3).** Before 1.0.0, reminder checks accept plain http to a local address on both phones (loopback, private and link-local ranges). The iPhone refused it on every read, and the Android poller refused it on every poll. A public plain-http address is still refused. Store builds with an https server are not affected.
+- **iPhone unpair (F-4).** "Remove account from this device" no longer stops at "Storage recovery required" when the app has no calendar access. "Reset local cache" still leaves a paired mailbox scope on the phone; a later release changes that.
+- **Measured on test phones (debug builds, local stack).** Android full inbox 5.9 s to 3.2 s, return refresh 3.6 s to 0.25 s; iPhone full inbox 0.50 s to 0.40 s. See `docs/development/companion-performance-observations.md`.
+- **Upgrade.** No server step and no migration; the changes come with the next phone app build. Existing pairings stay.
+- **Rollback.** Start the previous phone build. Do not reset the local cache while the outbox holds unsent changes.
+- **Release tests (0.116.4).** The test inventory lists the phone pairing origin test again, so the smoke suite and the public release pass. No product change and no upgrade step.
+
+## 0.116.0–0.116.2 — Phone and server compatibility · 2026-12-04 to 2026-12-05 (Development)
 
 - Android and iOS report which side needs an update when discovery confirms a version mismatch. The message includes the required version when the server provides it.
 - Companion discovery keeps the existing v4 contract and advertises the server release and compatibility minima. Missing optional features have a reason in the phone app.
 - Existing device approvals and protected local data are preserved. No database migration or new pairing is required for compatible combinations.
+- The pairing QR code never carries a loopback address such as `127.0.0.1` or `localhost`, which a phone cannot reach. If the browser runs on the server itself, enter the server's network address under "Server address for the phone". The web app remembers it.
 
 ## 0.115.10 — Paste images into the message body · 2026-12-04 (Development)
 
