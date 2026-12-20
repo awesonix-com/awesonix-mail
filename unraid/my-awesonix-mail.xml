@@ -12,7 +12,7 @@
   <Category>Productivity: Tools:</Category>
   <WebUI>http://[IP]:[PORT:8180]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/awesonix-com/awesonix-mail/main/unraid/my-awesonix-mail.xml</TemplateURL>
-  <Icon>https://awesonix.com/.misc/awesonix-mail-icon-ax-256.png</Icon>
+  <Icon>https://raw.githubusercontent.com/awesonix-com/awesonix-mail/main/images/shared-awesonix-mail-icon-ax-256-icon.png</Icon>
   <ExtraParams>--restart unless-stopped --read-only --security-opt=no-new-privileges:true --cap-drop=ALL --cap-add=CHOWN --cap-add=SETGID --cap-add=SETUID --memory=2g --cpus=2 --pids-limit=512 --stop-timeout=120</ExtraParams>
   <Config Name="HTTP Port" Target="8180" Default="8180" Mode="tcp" Description="Web interface and API port" Type="Port" Display="always" Required="true">8180</Config>
   <Config Name="Debug Log Port" Target="8182" Default="" Mode="tcp" Description="Optional token-gated diagnostics/MCP host port; leave empty while the diagnostics listener is off" Type="Port" Display="advanced" Required="false"></Config>
