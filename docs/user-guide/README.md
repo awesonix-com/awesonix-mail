@@ -1,7 +1,7 @@
 # User Guide
 
-| **Last updated** | 2026-11-14 |
-| **Scope** | Everyday browser and mobile mail, calendar, meetings, contacts, tasks, notes, settings, and optional AI-assistant workflows |
+| **Last updated** | 2026-12-21 |
+| **Scope** | Account creation, password reset and account deletion, everyday browser and mobile mail, calendar, meetings, contacts, tasks, notes, settings, and optional AI-assistant workflows |
 
 This guide explains how to use Awesonix Mail every day. It covers mail, calendar, contacts, tasks, notes, settings, the optional AI assistant, and the Android and iOS app.
 
@@ -30,6 +30,48 @@ Do you need to install Awesonix Mail or sign in for the first time? Read the [in
 
 ## Sign in and manage your account
 
+### Create an account
+
+On some servers you can create your own account. Your administrator tells you which way your server uses:
+
+- You get an **invitation**.
+- You **sign up** on the server.
+
+An account that your administrator creates for you needs none of these steps. Your administrator gives you a username and a temporary password.
+
+#### Accept an invitation
+
+1. Open the link that your administrator sent you, or scan its QR code. You can also open the page `/invitation` of your server and type the invitation code.
+2. If the invitation came by email, the page shows the address that it is for. You cannot change it. Otherwise, enter your email address.
+3. Choose a username. Use 3 to 32 letters, digits, dots, hyphens, or underscores. Start with a letter or a digit.
+4. Choose a password with 8 to 128 characters.
+5. Read the terms of use and the privacy policy. Tick the box to accept them.
+6. Choose **Create account**, and then **Go to sign-in**.
+
+An invitation makes one account. If the page says that the invitation is not valid, it can be expired, used, or withdrawn. Ask your administrator for a new one.
+
+The server refuses a username that is taken. It also refuses reserved names, such as `admin` or `postmaster`, and every name that starts with `demo`.
+
+If an account already uses your email address, you cannot create a second one. The page tells you, or it asks you to check your email for a notice.
+
+#### Sign up by yourself
+
+Open the page `/sign-up` of your server. An example is `https://mail.example.com/sign-up`. The sign-in page has no link to it, so ask your administrator for the address. If the page says "Sign-up is closed", the server does not let people sign up.
+
+Most servers confirm your email address first:
+
+1. Enter your email address, and choose **Send the link**. Your browser does a short check first. It takes a few seconds.
+2. Check your email. The email arrives in English. The link works for 24 hours. If nothing arrives, look in your spam folder, or choose **Send the link again**. The server sends the link three times at most.
+3. Open the link. Choose a username and a password. Tick the box for the terms of use and the privacy policy. Then finish.
+
+The page gives the same answer for every address. If an account already uses your address, the email tells you so, and nothing else happens.
+
+If the server cannot send email, the form is shorter. You enter the email address, the username, and the password on one page. The server cannot check the address, so the account must wait for approval.
+
+Some servers need approval for every account. Your account then shows the page "Waiting for approval". You cannot sign in until an administrator approves it. The server does not tell you when this happens, so try again later or ask your administrator.
+
+If the page says "Registration is closed right now", the server reached its maximum number of users. Try again later.
+
 ### Sign in
 
 1. Open the login page.
@@ -38,6 +80,40 @@ Do you need to install Awesonix Mail or sign in for the first time? Read the [in
 Awesonix Mail stores your session in a secure cookie. The session stays active after you restart the browser.
 
 Did your administrator create your account with a temporary password? Then Awesonix Mail asks you to change it before you can open your mail.
+
+Did you forget your password? Choose **Forgot your password?** on the sign-in page. See [Reset a forgotten password](#reset-a-forgotten-password).
+
+### Reset a forgotten password
+
+On the sign-in page, choose **Forgot your password?** If your server cannot send email, the link says **Reset your password with a recovery code**.
+
+#### Reset the password with an email link
+
+1. Enter your username or your email address, and choose **Send the link**. The page gives the same answer for every entry, so it never shows if an account exists.
+2. Open the link in the email within 1 hour. The link works once.
+3. Enter a new password. The box **Also sign out my paired phones and other devices** is on by default.
+4. Choose **Set the password**.
+
+The server ends all your browser sessions. If you use an authenticator, you still need it to sign in. The server sends a notice to your contact email.
+
+#### Reset the password with a recovery code
+
+You can use this way when you set up an authenticator and still have a recovery code. It also works when your server cannot send email.
+
+1. On the page **Forgot your password?**, find **Use a recovery code**.
+2. Enter your username or email address, one recovery code, and a new password.
+3. Choose **Request the reset**.
+
+The code is used up at once. The new password does not work at once. It takes effect 24 hours after the server sends a notice to your contact email. Until then, your old password works. If the server cannot send email at all, the 24 hours start at once. If the sender is failing, the 24 hours start when the notice goes out.
+
+The notice has a link that cancels the reset. You can also cancel it in these places:
+
+- In a signed-in browser, open **Settings > Account**. The card **A password reset is waiting** has the action **Cancel the reset**.
+- In the phone app, open the security settings. The same card has the same action.
+
+> **Warning:** If you did not ask for the reset, cancel it. Then change your password, and replace your recovery codes.
+
+When the 24 hours end, the server checks your account again. The new password takes effect, and the server ends all browser sessions and paired phones. Some events cancel a waiting reset. These are a password change, new recovery codes, a change of the authenticator, a reset by an administrator, a suspension, and a deletion.
 
 ### Sign out
 
@@ -82,8 +158,58 @@ Good to know:
 
 - The authenticator protects browser sign-in only.
 - CalDAV and CardDAV apps keep using their own device credentials. You can revoke each device credential separately.
-- Awesonix Mail has no SMS or email fallback.
+- Awesonix Mail has no SMS fallback. A password reset by email does not skip the authenticator. You still need it to sign in.
 - Did you lose the authenticator and every recovery code? Ask an administrator to clear the authenticator. The founding administrator recovers with a command on the server. The [administrator guide](../administrator-guide/README.md#recover-the-founding-administrator) explains it. Keep the recovery codes safe.
+
+### Delete your account
+
+You can delete your own account. The data stays for 7 days. During that time you can get the account back.
+
+> **Warning:** Export your settings first if you want to keep them. See [Move your settings to another installation](#move-your-settings-to-another-installation).
+
+1. Open **Settings > Account**.
+2. Find the card **Delete your account**, and choose **Delete my account**.
+3. Enter your password. If you use an authenticator, also enter an authenticator code or a recovery code.
+4. Choose **Delete my account now**. To stop, choose **Keep my account**.
+
+The deletion starts at once. These things stop:
+
+- your browser sessions and your paired phones;
+- your calendar and contact passwords;
+- your shared note links and push notifications;
+- mail synchronisation, mail rules, and AI.
+
+The founding administrator cannot delete their own account. The last usable administrator cannot do it either.
+
+#### Get your account back
+
+You can get your account back for 7 days. Signing in alone does not do it.
+
+1. Sign in with your username, password, and authenticator code.
+2. The page "Reactivate your account?" shows the day on which your data goes. Choose **Reactivate my account**.
+3. Sign in again as usual.
+
+Phones, calendar and contact passwords, and shared note links do not come back. Pair the phones again, create new passwords, and share the notes again. If your server can send email, you get a notice that the account is active again.
+
+#### After 7 days
+
+The server removes every stored item of your account. It removes:
+
+- the database records, such as your settings, rules, tasks, notes, contacts, and calendars;
+- the mail content that the server stored for you;
+- your note attachments, contact photos, and avatar;
+- your search entries.
+
+Then nobody can get the account back. A sign-in gets the answer for an account that does not exist. The removal starts within an hour after the 7 days end.
+
+The server cannot remove everything:
+
+- Mail at your mail providers stays there. Awesonix Mail only removes its own copy.
+- A phone that never connects to the server again keeps its local copy. Remove it with **Account > Remove account** in the app.
+- The administrator of your server may keep backups. They follow the backup cycle of the administrator.
+- The server keeps a short, limited debug log. It can hold traces of your account until the log rotates.
+
+An administrator can also delete your account. That deletion has no 7 days. The data is removed at once.
 
 ## Read mail
 
@@ -350,9 +476,11 @@ If you are offline, the app saves your choice securely and shows it as pending. 
 
 Choose **Create rule** from a message menu or the reader **More** menu. The draft uses that exact message, with editable conditions and no action preselected. Choose the destination mailbox for move actions; matching remains account-wide.
 
-Review the exact message preview and recent account sample before saving. **Apply existing** requires a separate confirmation. A saved rule stays visible if applying it fails. Connection recovery preserves the draft and requires review before another uncertain save.
+Review the exact message preview before saving. It says how many stored mails the rule matches. **Apply to mail in the inbox** is ticked by default. Before you save, the dialog says how many inbox mails will move. See [Apply a rule to mail in the inbox](#apply-a-rule-to-mail-in-the-inbox).
 
-Open **Settings > Mail > Rules**. Cards show each rule's name, sentence, switch and latest result. Search finds a rule by name. Open a card to edit it. Duplicate copies its sentence into a new rule. History can show one rule or all rules.
+A saved rule stays visible if applying it cannot start. Connection recovery preserves the draft and requires review before another uncertain save.
+
+Open **Settings > Mail > Rules** to see all your rules, find one, and check how it is doing. See [Find and check your rules](#find-and-check-your-rules).
 
 Every matching enabled rule acts in order. One mail can be placed by only one rule during an ordered run. Later matching rules can still mark it read, star it or set Auto-bin. **Stop checking further rules** ends the run after that rule acts. A failed or blocked rule lets later rules continue.
 
@@ -385,9 +513,87 @@ The live preview checks recent stored mail while you edit. It shows matches with
 
 **Test with a message…** searches your retained mail and checks the message you choose, however old it is. It also changes nothing.
 
-Saving applies the new rule to future arrivals. **Run now** applies one selected rule to matching retained mail, including Auto-bin. **Run all now** applies the ordered enabled rules. These actions can change existing mail. The phone asks for account proof before a run.
+Saving applies the new rule to future arrivals. To change mail that is already in your inbox, use **Apply to mail in the inbox**, **Run now** or **Run all now**. See [Apply a rule to mail in the inbox](#apply-a-rule-to-mail-in-the-inbox).
 
-Automatic expiry applies only to genuine new arrivals. Historical mail, imports, copies and rebuilt synchronisation state are not new arrivals. An explicit Run now can schedule retained mail. Rule expiry counts from the message's received time, so an old matching mail can already be due.
+Automatic expiry applies only to genuine new arrivals. Historical mail, imports, copies and rebuilt synchronisation state are not new arrivals. An explicit run can schedule inbox mail. Rule expiry counts from the message's received time, so an old matching mail can already be due.
+
+### Apply a rule to mail in the inbox
+
+A rule can clean up the mail that is already in your inbox. Three actions do this, on the web and on the phone:
+
+- Save a rule with **Apply to mail in the inbox** ticked. The box is ticked by default in the rule editor, in the filter offer and in **Create rule**.
+- Choose **Run now** for one rule. Awesonix Mail asks you to confirm. The phone asks for account proof as well.
+- Choose **Run all now** in the **More** menu of the Rules page. It runs every enabled rule in order.
+
+What a run does:
+
+- It moves every matching inbox mail, however old it is and however many there are. It does not stop at the newest 1000 mails.
+- It looks at the inbox only. Mail in other folders stays where it is.
+- Before you save, the dialog says how many inbox mails will move and how many will get an Auto-bin date. It also says how many matching mails stay because an earlier rule handles them, and how many wait for their body. "At least" means the true number is not smaller.
+- The rule is saved first. The moves run in the background, so you can leave the page. A progress line says, for example, "Moved 120 of 800 inbox mails."
+- A mail that you moved back to the inbox by hand moves again when a rule still matches it.
+- A mail that an earlier rule in the order already filed elsewhere stays where it is.
+- A mail without a stored body waits for the body, up to 24 hours. After that the run counts it as not moved.
+- Starred mail and mail with your own Auto-bin date keep their dates.
+
+You can **Stop** a run and **Resume** it later. It continues where it stopped. The run also stops by itself after repeated errors, when the rule waits for its folder, and when you change or delete the rule. The line then says how many mails moved. A phone with read-only access cannot run, stop or resume a run.
+
+### Find and check your rules
+
+**Settings > Mail > Rules** is one page for all your rules. On the web, the list is on the left and the details of the selected rule are beside it. On the phone, a rule opens on its own screen, and the back button returns to the list with your search and filters kept.
+
+Each row shows the position, the on or off switch, the name and the target folder. It also shows the matches of the last 7 days and the time of the last match. A row can show a flag for a failed mail, a rule that waits for a folder, or no match in 30 days. Each flag has an icon and a text.
+
+**Search.** Type in the search field. The page finds rules by name, sender address or domain, subject word, and target folder. Several words must all be found. Accents and capital letters do not matter.
+
+When the name of a rule does not contain your words, its second line says what matched. Examples are "Sender: shop@example.com" and "Subject word: invoice". A line under the heading says how many rules are shown, for example "7 of 90 rules".
+
+**Filters.** On the web choose **Filters**. On the phone choose **Filter and group**. All the filters you choose work together with the search:
+
+- **All rules**, **On** or **Off**.
+- **Failing in the last 7 days**: at least one mail failed for the rule. A mail that the mailbox refused does not count. See "Blocked".
+- **Waiting for a folder**: the folder of the rule does not exist yet.
+- **No match in 30 days**: the rule has not matched any mail for 30 days. The 30 days count from the last match of the rule, or from the day you created the rule if it never matched. A new rule is therefore not listed in its first 30 days.
+
+The numbers beside the filters count the whole list, so they do not change while you type. **Clear search and filters** shows every rule again.
+
+**Group by.** Choose **None**, **Target folder** or **Sender domain**.
+
+- **Target folder** groups rules by the folder they move mail to. Rules that wait for a folder have their own group. Rules without a folder come last.
+- **Sender domain** groups rules by the domain of their sender conditions. A rule with several sender domains shows in each of them. A rule without a sender condition shows under **No sender condition**, at the end.
+- A group has a button to collapse it.
+
+**Move a rule to a position.** The order of the rules decides which rule acts first. Open a rule and choose **Move to position**. Type a number from 1 to the number of rules. The number counts all rules, also those that a search or filter hides.
+
+The page says how many other rules move and how many of them are hidden. Then **Save order** stores the new order. While an order is not saved, you cannot switch, run, edit or delete rules.
+
+On the web you can also drag a row, or press `Alt` with the up or down arrow. In a grouped list a drag moves a rule only inside its group. **Move to position** always works.
+
+**Details of a rule.** The details show:
+
+- **Recent activity**: the matches in the last 7 days, and when the rule last matched. The last match can be older than 7 days. "No match recorded" means the server has no record of a match.
+- A failed-mail line with a link to the history of this rule.
+- **What it does**: the rule as a sentence.
+- **Missed mail**: recent mail from the senders of the rule that the rule did not match. Mails that fail the same conditions are listed together under those conditions. So 26 mails of one sender that all miss a subject word give one group. A group shows three mails, and **Show all** shows the rest.
+- A rule without a sender condition cannot list missed mail, and the page says so. A rule that is off moves no mail, and the page says so too.
+
+Choose **Edit** to change the rule.
+
+A rule that matches some mail of its sender but misses other mail is not failing for that reason. Open the rule to see which mail it missed.
+
+**Blocked.** A rule can match a mail but be unable to act because the mailbox does not allow changes, for example a mirror-only mailbox. The rule then shows a lock and "Blocked: mailbox is read-only", not a failing flag. The Failing filter does not list it. The details say how many mails were blocked in the last 7 days.
+
+**Rule history.** **History** shows what each rule did with recent mail. The history is kept for 7 days. Awesonix Mail removes older history automatically. The last-matched date of a rule stays.
+
+**When a rule keeps failing.** A rule action that keeps failing is tried 10 times. Then the history says "The action kept failing, so the rule gave up after 10 tries." and the other rules go on.
+
+If the body of a mail does not download within 24 hours, the history says "The mail body did not download within 24 hours." The other rules of that mail go on. Rules that need no body run as usual.
+
+**At most 1000 rules.** From 900 rules the page says how many rules you use. At 1000 rules, **New rule** and **Duplicate** are off, and the page says "You can have at most 1000 rules. Delete a rule before adding another."
+
+A rule offer that would add rule 1001 saves nothing and says so. A settings import that would give you more than 1000 rules is refused as a whole, and nothing is restored. Switched-off rules count. Deleted rules do not.
+
+**Read-only phone.** A phone with read-only access can search, filter, group, read the details and open the history. It cannot change, move or run rules.
 
 ### Auto-bin when it expires
 
@@ -432,13 +638,24 @@ In the preview and in History, each mail says what Auto-bin does with it. Exampl
 
 ### Create a filter from a mail
 
-A filter offer opens the same sentence builder with its sender fixed. Newsletters go to Promotions. Notices and parcel deliveries go to Updates. Suggested words and groups help narrow the match.
+A filter offer opens the same sentence builder with its sender fixed. Newsletters go to Promotions. Notices and parcel deliveries go to Updates.
+
+The new rule starts with only the sender ticked, so it covers all mail of that sender. Suggested subject words, keyword groups and the newsletter condition are not ticked. Each one shows how many of the sender's stored mails it keeps, so you can see its effect before you tick it. The count uses one copy of each mail and leaves the Bin out. A count with "At least" is not exact.
+
+The offer line tells the truth about the mail:
+
+- "Newsletter to Updates has already filed this mail in Updates." A rule moved the mail. There is no offer.
+- "Newsletter to Updates is moving this mail now." A rule run is moving it.
+- "Newsletter to Updates matches this mail but has not moved it." Choose **Run this rule now** to move it. If the mail is not in the inbox, a run does not move it, and the line says so. If the body has not downloaded yet, the line says that the rule may match once it has.
+- "Newsletter to Updates covers this sender but not this mail." The line lists the conditions that failed, for example a subject word that the mail does not contain. Choose **Widen this rule** to open the rule without those conditions. The line says how many stored mails the wider rule would cover. Saving updates the rule. Choose **New rule** to start a separate rule for this mail instead.
+
+When two rules fit, a rule that already moved or is moving the mail comes first. Otherwise the first rule in the rule order is named.
 
 The offer fits the way the sender writes:
 
 - Some senders use a new random address for each mail. The offer then uses a pattern, for example `no-reply-*@mail.anthropic.com`.
 - If the same sender also writes from other domains, those addresses appear under **Also from this sender**. They are not selected. Select the ones that belong to this sender.
-- The rule name uses the sender's name, for example "Anthropic to Updates".
+- The rule name uses the sender's name and names each extra condition that you tick, for example "Anthropic to Updates". The name follows your ticks until you type your own.
 - **Auto-bin when it expires** is selected for newsletters. It is also selected for sign-in mail, short-lived codes and parcel notices. It is never selected for receipts and similar mail. You can change or remove it.
 
 The offer is part of mail rules. It also appears when AI is turned off.
@@ -447,7 +664,11 @@ To stop the offer for a sender, select **×** on the offer line, then **Don’t 
 
 The sender condition stays fixed in the offer. To use a broader pattern, edit the rule in **Settings > Mail > Rules** after you create it. Add exceptions and choose any supported action. Move can use an existing source-mailbox folder or an explicit new folder name.
 
-Nothing is created before confirmation. **Also apply to matching messages already here** is initially off. The confirmed sentence and actions stay the same while a new folder is pending. The offer reports that the rule is ready once creation finishes.
+Nothing is created before confirmation. **Apply to mail in the inbox** is ticked by default and shows how many inbox mails will move. See [Apply a rule to mail in the inbox](#apply-a-rule-to-mail-in-the-inbox). The confirmed sentence and actions stay the same while a new folder is pending.
+
+After you confirm, the app either says "Rule saved." or says plainly that nothing was saved. Reasons are a rule that already covers the mail, a folder that could not be created, or 1000 rules already. The app never says that a rule is ready when nothing was saved.
+
+The offer is on the web and on the phone. The phone app and the server must be updated together, because the offer answers of the two have to match.
 
 ## Write and send mail
 
@@ -1214,13 +1435,43 @@ The AI assistant is called Vigil. AI features are off by default. They use AI co
 
 1. Open **Settings > General > AI configuration**.
 2. Turn on AI for your account.
-3. Add one or more connections. You can use OpenAI-compatible, Ollama, or Anthropic connections.
+3. Add one or more connections. You can use OpenAI-compatible, Ollama, or Anthropic connections. A [provider preset](#choose-a-provider-preset) fills in the address and a default model for you.
 4. For each connection, check the address, the model, local or cloud, the credential, and the timeout.
 5. Select **Test** for the connection before you rely on it.
 
 Awesonix Mail tries the connections in the order shown.
 
 The test checks two things: that Awesonix Mail can reach the provider, and that the answer has the format that analysis needs. You can test a connection only if it is enabled and your privacy setting allows it.
+
+### Choose a provider preset
+
+A preset fills in the address and a default model for a popular provider. Then you only add your API key. The presets are:
+
+- OpenAI;
+- Anthropic Claude;
+- Google Gemini;
+- Mistral AI;
+- Groq;
+- OpenRouter;
+- Ollama, which runs on your own computer.
+
+To use a preset:
+
+1. Open **Settings > General > AI configuration**.
+2. Add a new connection.
+3. In the list **Provider preset**, choose your provider. The preset fills in the connection type, the name, the address, the default model, and local or cloud.
+4. Paste your API key. The link **Get an API key from this provider** opens the key page of the provider. Ollama needs no key.
+5. Select **Test**.
+
+On the phone, open the AI settings of the app and add a new connection. The list **Provider preset** works in the same way.
+
+A preset only fills in the form. The result is a normal connection, and you can change every field. Choose **Custom connection** to enter everything yourself. The list shows for a new connection only. If the list cannot load, you can still enter the connection by hand.
+
+Providers change addresses and retire models. If a test fails, check the address and the model name in the documents of your provider, and edit the connection.
+
+The Ollama preset uses `http://host.docker.internal:11434`. This address reaches Ollama on the computer that runs the Docker server. If your server does not run in Docker, or Ollama runs elsewhere, change the address. See [The AI assistant is off or the connection test fails](../troubleshooting/README.md#the-ai-assistant-is-off-or-the-connection-test-fails).
+
+Each user keeps their own connections and API keys. An administrator cannot share one provider with all users.
 
 ### Set the timeout
 
@@ -1413,6 +1664,17 @@ With full access, the app first saves your changes in an encrypted outbox on the
 A revoked phone can still show the content that it saved, but only until it connects again. When the phone confirms the revocation, it removes its access, the encrypted data, the unsent changes, and the conflict drafts.
 
 To remove the same local data yourself, use **Account > Remove account** in the app. This does not change any data on the server.
+
+### When your account stops
+
+The server stops a paired phone when its account is suspended, or when the owner deletes the account. The app then shows a text with the reason:
+
+- "This account was suspended." Ask an administrator of your server for help.
+- "This account is waiting to be deleted." To keep the account, sign in on the web before the deletion runs.
+
+The phone is signed out. The app removes the data that it kept, in the same way as **Account > Remove account**, and goes back to the pairing page. The notice goes away when you restart the app. After the account is purged, or when the server gives no reason, the app shows the normal unpaired state.
+
+The phone app does not create accounts. Create an account on the web.
 
 ### Get notifications on your phone
 

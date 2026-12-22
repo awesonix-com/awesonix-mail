@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "product": "awesonix-mail",
   "profile": "public",
-  "version": "0.116.4",
-  "buildNumber": "1796649151",
-  "sourceRevision": "95ea49452f2ed16f9f20ccf390920a8db4c195b0",
+  "version": "0.119.4",
+  "buildNumber": "1797982782",
+  "sourceRevision": "56c5293235b0e67f35c2c76b286b6f95ed86501e",
   "sourceDirty": false,
-  "generatedAt": "2026-12-07T13:03:09.000Z",
+  "generatedAt": "2026-12-22T22:24:08.000Z",
   "platform": "linux/amd64",
-  "imageDigest": "sha256:6dee1798cba3e6d2c7e179c906beebebe80385b34241f47aef1f42288eeb379f",
-  "archive": "awesonix-mail-0.116.4-linux-amd64.tar",
-  "sha256": "a72070d1cd03923d3038744b7bfd55b6ee0206517ba0b5a40089fd8c6b7494c8",
-  "sizeBytes": 35640832
+  "imageDigest": "sha256:49477fc7048e299961c77a12fa5ae36e586ea7dcacf4065b37484fe83c0dbc34",
+  "archive": "awesonix-mail-0.119.4-linux-amd64.tar",
+  "sha256": "00085cd89deff18cfba67d6d5068105537fb5d185d4be5a7e8af4e1a51ad2b16",
+  "sizeBytes": 36346368
 }
